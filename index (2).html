@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIMS Health Hub - Pakistan Institute of Medical Sciences</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0A1628;
+  --blue:#1B4F8C;
+  --sky:#2E86C1;
+  --teal:#17A589;
+  --light:#EAF4FB;
+  --cream:#F8FCFF;
+  --white:#ffffff;
+  --text:#1a2a3a;
+  --muted:#5a7a8a;
+  --gold:#D4A017;
+  --red:#C0392B;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ===== TOPBAR ===== */
+.topbar{background:var(--navy);color:#fff;padding:.5rem 2rem;display:flex;justify-content:space-between;align-items:center;font-size:.8rem}
+.topbar a{color:#9fc8e8;text-decoration:none}
+.topbar-right{display:flex;gap:1.5rem}
+.emergency{background:var(--red);color:#fff;padding:.2rem .8rem;border-radius:4px;font-weight:600;font-size:.75rem;animation:pulse-red 2s infinite}
+@keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.4)}50%{box-shadow:0 0 0 8px rgba(192,57,43,0)}}
+
+/* ===== NAVBAR ===== */
+nav{position:sticky;top:0;z-index:1000;background:var(--white);box-shadow:0 2px 20px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:space-between;padding:.8rem 2rem}
+.nav-logo{display:flex;align-items:center;gap:.75rem;text-decoration:none}
+.logo-icon{width:48px;height:48px;background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem}
+.logo-text-main{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--navy);line-height:1}
+.logo-text-sub{font-size:.65rem;color:var(--muted);font-weight:400;letter-spacing:.5px}
+.nav-links{display:flex;gap:0;list-style:none}
+.nav-links li a{display:block;padding:.6rem 1rem;font-size:.85rem;font-weight:500;color:var(--text);text-decoration:none;border-radius:6px;transition:all .2s}
+.nav-links li a:hover,.nav-links li a.active{color:var(--blue);background:var(--light)}
+.nav-cta{background:var(--blue);color:#fff;padding:.65rem 1.5rem;border-radius:8px;font-size:.85rem;font-weight:600;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+.nav-cta:hover{background:var(--navy);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:24px;height:2px;background:var(--navy);border-radius:2px;transition:.3s}
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:1rem;box-shadow:0 8px 20px rgba(0,0,0,.1)}
+  .nav-links.open{display:flex}
+  .hamburger{display:flex}
+}
+
+/* ===== HERO ===== */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 60%,var(--sky) 100%);color:#fff;padding:5rem 2rem 4rem;position:relative;overflow:hidden;min-height:88vh;display:flex;align-items:center}
+.hero-bg-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px}
+.hero-circle1{position:absolute;right:-100px;top:-100px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,.04)}
+.hero-circle2{position:absolute;right:150px;bottom:-80px;width:250px;height:250px;border-radius:50%;background:rgba(46,134,193,.3)}
+.hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:30px;padding:.4rem 1.1rem;font-size:.78rem;font-weight:500;margin-bottom:1.5rem;backdrop-filter:blur(8px)}
+.hero-badge::before{content:'';width:8px;height:8px;border-radius:50%;background:#4ade80;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.1;margin-bottom:1.2rem}
+.hero h1 span{color:#7dd3fc}
+.hero p{font-size:1rem;opacity:.85;line-height:1.7;max-width:480px;margin-bottom:2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-white{background:#fff;color:var(--blue);padding:.8rem 1.8rem;border-radius:8px;font-weight:600;font-size:.9rem;text-decoration:none;transition:all .2s}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-outline-white{border:1.5px solid rgba(255,255,255,.5);color:#fff;padding:.8rem 1.8rem;border-radius:8px;font-weight:500;font-size:.9rem;text-decoration:none;transition:all .2s}
+.btn-outline-white:hover{background:rgba(255,255,255,.1)}
+.hero-stats{display:flex;gap:2rem;margin-top:3rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.15)}
+.hero-stat h3{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#7dd3fc}
+.hero-stat p{font-size:.75rem;opacity:.7}
+.hero-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:2rem;backdrop-filter:blur(12px)}
+.hero-card-title{font-size:.75rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:.6;margin-bottom:1.2rem}
+.service-pill{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;background:rgba(255,255,255,.07);border-radius:10px;margin-bottom:.6rem;font-size:.85rem;transition:.2s}
+.service-pill:hover{background:rgba(255,255,255,.14)}
+.service-pill-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.pi1{background:rgba(46,134,193,.3)} .pi2{background:rgba(23,165,137,.3)} .pi3{background:rgba(212,160,23,.3)} .pi4{background:rgba(192,57,43,.3)} .pi5{background:rgba(127,90,240,.3)}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr}.hero-card{display:none}}
+
+/* ===== STATS BAR ===== */
+.stats-bar{background:var(--navy);color:#fff;padding:2rem;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:1rem}
+.sb-item h3{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:#7dd3fc}
+.sb-item p{font-size:.8rem;opacity:.6;margin-top:.2rem}
+@media(max-width:700px){.stats-bar{grid-template-columns:repeat(2,1fr)}}
+
+/* ===== SECTION COMMONS ===== */
+section{padding:5rem 2rem}
+.container{max-width:1200px;margin:0 auto}
+.section-label{display:inline-block;background:var(--light);color:var(--blue);font-size:.72rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:.3rem .9rem;border-radius:30px;margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700;color:var(--navy);margin-bottom:.75rem;line-height:1.2}
+.section-sub{font-size:.95rem;color:var(--muted);max-width:540px;line-height:1.7}
+.text-center{text-align:center}
+.text-center .section-sub{margin:0 auto}
+
+/* ===== SERVICES ===== */
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:3rem}
+.service-card{background:#fff;border-radius:16px;padding:2rem;border:1px solid #e8f4fb;transition:all .3s;cursor:default}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(27,79,140,.1);border-color:var(--sky)}
+.sc-icon{width:52px;height:52px;border-radius:14px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:1rem}
+.service-card h3{font-size:1rem;font-weight:600;color:var(--navy);margin-bottom:.5rem}
+.service-card p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.sc-link{display:inline-flex;align-items:center;gap:4px;color:var(--blue);font-size:.8rem;font-weight:600;margin-top:.8rem;text-decoration:none;transition:.2s}
+.sc-link:hover{gap:8px}
+
+/* ===== ABOUT ===== */
+.about-section{background:#fff}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-img-wrap{position:relative}
+.about-img-box{background:linear-gradient(135deg,var(--blue),var(--teal));border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative;overflow:hidden}
+.about-img-box::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(27,79,140,.8),rgba(23,165,137,.6))}
+.about-img-box span{position:relative;z-index:1}
+.about-badge-float{position:absolute;bottom:-20px;right:-20px;background:#fff;border-radius:14px;padding:1rem 1.3rem;box-shadow:0 8px 30px rgba(0,0,0,.12);text-align:center}
+.about-badge-float h4{font-size:1.6rem;font-weight:700;color:var(--navy);font-family:'Cormorant Garamond',serif}
+.about-badge-float p{font-size:.72rem;color:var(--muted)}
+.about-list{margin-top:1.5rem;display:flex;flex-direction:column;gap:.75rem}
+.about-list-item{display:flex;align-items:flex-start;gap:.75rem;font-size:.88rem;color:var(--muted);line-height:1.5}
+.about-list-item::before{content:'✓';width:20px;height:20px;background:var(--teal);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;flex-shrink:0;margin-top:1px}
+@media(max-width:768px){.about-inner{grid-template-columns:1fr}}
+
+/* ===== DEPARTMENTS ===== */
+.departments{background:var(--light)}
+.dept-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-top:3rem}
+.dept-card{background:#fff;border-radius:12px;padding:1.3rem 1.2rem;display:flex;align-items:center;gap:.9rem;border:1px solid #dceef8;transition:.25s;cursor:default}
+.dept-card:hover{border-color:var(--blue);box-shadow:0 6px 20px rgba(27,79,140,.08);transform:translateY(-2px)}
+.dept-icon{width:38px;height:38px;border-radius:10px;background:var(--light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.dept-card h4{font-size:.85rem;font-weight:600;color:var(--navy)}
+.dept-card p{font-size:.72rem;color:var(--muted)}
+
+/* ===== DOCTORS ===== */
+.doctors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.doctor-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e8f4fb;transition:.3s}
+.doctor-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(27,79,140,.1)}
+.doctor-avatar{height:160px;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.doc-av1{background:linear-gradient(135deg,#bfdbfe,#93c5fd)}
+.doc-av2{background:linear-gradient(135deg,#bbf7d0,#86efac)}
+.doc-av3{background:linear-gradient(135deg,#fde68a,#fcd34d)}
+.doc-av4{background:linear-gradient(135deg,#fecaca,#fca5a5)}
+.doctor-info{padding:1.3rem}
+.doctor-info h3{font-size:.95rem;font-weight:700;color:var(--navy)}
+.doctor-spec{font-size:.78rem;color:var(--blue);font-weight:500;margin:.2rem 0 .6rem}
+.doctor-detail{font-size:.77rem;color:var(--muted)}
+.doctor-avail{display:inline-block;background:#d1fae5;color:#065f46;font-size:.7rem;font-weight:600;padding:.2rem .7rem;border-radius:20px;margin-top:.6rem}
+
+/* ===== FACILITIES ===== */
+.facilities{background:var(--navy);color:#fff}
+.facilities .section-title{color:#fff}
+.facilities .section-sub{color:rgba(255,255,255,.55)}
+.fac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:3rem}
+.fac-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2rem;transition:.3s}
+.fac-card:hover{background:rgba(255,255,255,.1);border-color:rgba(46,134,193,.5);transform:translateY(-4px)}
+.fac-icon{font-size:2rem;margin-bottom:1rem}
+.fac-card h3{font-size:1rem;font-weight:600;color:#7dd3fc;margin-bottom:.5rem}
+.fac-card p{font-size:.83rem;color:rgba(255,255,255,.55);line-height:1.6}
+
+/* ===== APPOINTMENT ===== */
+.appt-section{background:#fff}
+.appt-inner{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+.appt-info h2{font-family:'Cormorant Garamond',serif;font-size:2.2rem;color:var(--navy);margin-bottom:1rem}
+.appt-info p{font-size:.9rem;color:var(--muted);line-height:1.7;margin-bottom:1.5rem}
+.appt-contact-box{background:var(--light);border-radius:14px;padding:1.3rem;display:flex;flex-direction:column;gap:.8rem}
+.appt-contact-item{display:flex;align-items:center;gap:.75rem;font-size:.85rem;color:var(--navy)}
+.appt-contact-icon{width:34px;height:34px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.9rem;flex-shrink:0}
+.appt-form{background:#fff;border-radius:20px;padding:2.5rem;box-shadow:0 8px 40px rgba(27,79,140,.1);border:1px solid #dceef8}
+.appt-form h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--navy);margin-bottom:.4rem}
+.appt-form .form-sub{font-size:.82rem;color:var(--muted);margin-bottom:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:.8rem;font-weight:600;color:var(--navy);margin-bottom:.35rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:.7rem 1rem;border:1.5px solid #dceef8;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.85rem;color:var(--text);outline:none;transition:.2s;background:#fafcff}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(27,79,140,.08)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-submit{width:100%;background:var(--blue);color:#fff;border:none;padding:.9rem;border-radius:10px;font-family:'Outfit',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.form-submit:hover{background:var(--navy);transform:translateY(-1px)}
+.form-notice{font-size:.75rem;color:var(--muted);margin-top:.75rem;text-align:center}
+#form-success{display:none;background:#d1fae5;color:#065f46;border:1px solid #6ee7b7;border-radius:10px;padding:1rem;text-align:center;font-size:.88rem;margin-top:.75rem}
+@media(max-width:768px){.appt-inner{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+/* ===== NEWS ===== */
+.news{background:var(--light)}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;margin-top:3rem}
+.news-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #dceef8;transition:.3s}
+.news-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(27,79,140,.1)}
+.news-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.ni1{background:linear-gradient(135deg,#bfdbfe,#93c5fd)}
+.ni2{background:linear-gradient(135deg,#bbf7d0,#86efac)}
+.ni3{background:linear-gradient(135deg,#fde68a,#fcd34d)}
+.news-body{padding:1.3rem}
+.news-tag{display:inline-block;background:var(--light);color:var(--blue);font-size:.7rem;font-weight:700;padding:.2rem .7rem;border-radius:20px;margin-bottom:.6rem}
+.news-body h3{font-size:.92rem;font-weight:700;color:var(--navy);margin-bottom:.4rem;line-height:1.4}
+.news-body p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.news-date{font-size:.72rem;color:var(--muted);margin-top:.6rem}
+
+/* ===== CONTACT ===== */
+.contact-section{background:var(--white)}
+.contact-inner{display:grid;grid-template-columns:1fr 1.5fr;gap:3rem}
+.contact-info h2{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--navy);margin-bottom:.8rem}
+.contact-info p{font-size:.88rem;color:var(--muted);line-height:1.7;margin-bottom:2rem}
+.contact-items{display:flex;flex-direction:column;gap:1rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start}
+.ci-icon{width:40px;height:40px;background:var(--light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:var(--blue)}
+.ci-label{font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.ci-value{font-size:.88rem;color:var(--navy);font-weight:500}
+.map-box{background:var(--light);border-radius:16px;overflow:hidden;height:400px;display:flex;align-items:center;justify-content:center;border:1px solid #dceef8}
+.map-placeholder{text-align:center;color:var(--muted)}
+.map-placeholder .map-icon{font-size:3rem;margin-bottom:1rem}
+.map-placeholder p{font-size:.85rem}
+.map-placeholder strong{color:var(--navy)}
+@media(max-width:768px){.contact-inner{grid-template-columns:1fr}}
+
+/* ===== EMERGENCY BANNER ===== */
+.emergency-banner{background:var(--red);color:#fff;padding:2rem;text-align:center}
+.emergency-banner h2{font-family:'Cormorant Garamond',serif;font-size:2rem;margin-bottom:.5rem}
+.emergency-banner p{font-size:.9rem;opacity:.85;margin-bottom:1rem}
+.emergency-number{font-size:2.5rem;font-weight:700;letter-spacing:2px;font-family:'Cormorant Garamond',serif}
+
+/* ===== FOOTER ===== */
+footer{background:var(--navy);color:#fff;padding:4rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+.footer-brand p{font-size:.83rem;opacity:.55;line-height:1.7;margin-top:.75rem;max-width:260px}
+.footer-col h4{font-size:.85rem;font-weight:700;margin-bottom:1.2rem;color:#7dd3fc}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.footer-col ul li a{font-size:.82rem;opacity:.55;text-decoration:none;color:#fff;transition:.2s}
+.footer-col ul li a:hover{opacity:1;color:#7dd3fc}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.78rem;opacity:.4}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:.78rem;opacity:.4;color:#fff;text-decoration:none;transition:.2s}
+.footer-links a:hover{opacity:.8}
+@media(max-width:768px){.footer-inner{grid-template-columns:1fr 1fr}.topbar-right{display:none}}
+@media(max-width:500px){.footer-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <span>📍 Ibn-e-Sina Road, G-8/3, Islamabad, Pakistan &nbsp;|&nbsp; <a href="tel:+925192611170">+92 51 9261170</a></span>
+  <div class="topbar-right">
+    <a href="mailto:mf4809400@gmail.com">mf4809400@gmail.com</a>
+    <span class="emergency">🚨 Emergency: 1122</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-icon">🏥</div>
+    <div>
+      <div class="logo-text-main">PIMS Health Hub</div>
+      <div class="logo-text-sub">Pakistan Institute of Medical Sciences</div>
+    </div>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services" class="active">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#departments">Departments</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="#news">News</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#appointment" class="nav-cta">Book Appointment</a>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circle1"></div>
+  <div class="hero-circle2"></div>
+  <div class="hero-inner container">
+    <div class="hero-content">
+      <div class="hero-badge">● Islamabad's Premier Tertiary Care Hospital</div>
+      <h1>Your Health,<br>Our <span>Priority</span></h1>
+      <p>Pakistan Institute of Medical Sciences — providing world-class healthcare to the people of Pakistan for over four decades with 1,200 beds and 30+ specialty departments.</p>
+      <div class="hero-btns">
+        <a href="#appointment" class="btn-white">Book Appointment</a>
+        <a href="#services" class="btn-outline-white">Our Services</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><h3>40+</h3><p>Years of Service</p></div>
+        <div class="hero-stat"><h3>1200</h3><p>Hospital Beds</p></div>
+        <div class="hero-stat"><h3>30+</h3><p>Specialties</p></div>
+        <div class="hero-stat"><h3>24/7</h3><p>Emergency Care</p></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Quick Access — Departments</div>
+      <div class="service-pill"><div class="service-pill-icon pi1">❤️</div> Cardiac Center</div>
+      <div class="service-pill"><div class="service-pill-icon pi2">🧒</div> Children's Hospital</div>
+      <div class="service-pill"><div class="service-pill-icon pi3">👶</div> Mother & Child Health</div>
+      <div class="service-pill"><div class="service-pill-icon pi4">🔥</div> Burn Care Center</div>
+      <div class="service-pill"><div class="service-pill-icon pi5">🦴</div> Bone Marrow Transplant</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="sb-item"><h3>1,000+</h3><p>Doctors & Specialists</p></div>
+  <div class="sb-item"><h3>500K+</h3><p>Patients Annually</p></div>
+  <div class="sb-item"><h3>22</h3><p>Medical & Surgical Centers</p></div>
+  <div class="sb-item"><h3>100%</h3><p>Committed to Patient Care</p></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">Our Services</div>
+    <h2 class="section-title">Comprehensive Healthcare Services</h2>
+    <p class="section-sub">From emergency care to specialized treatments, PIMS provides a full spectrum of medical services under one roof.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="sc-icon">🚑</div><h3>Emergency Care</h3><p>24/7 emergency department equipped with the latest life-saving equipment and trained emergency physicians.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">❤️</div><h3>Cardiac Center</h3><p>Advanced cardiac care including open-heart surgeries, angioplasty, and cardiac rehabilitation programs.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">🧠</div><h3>Neurology</h3><p>Comprehensive neurological care including stroke management, epilepsy treatment, and neurosurgery.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">🦷</div><h3>Dentistry</h3><p>Complete dental care from routine check-ups to oral surgeries at our School of Dentistry.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">👶</div><h3>Mother & Child</h3><p>Specialized care for mothers and newborns with dedicated maternity wards and neonatal ICU.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">🔬</div><h3>Oncology</h3><p>Breast cancer screening center and comprehensive cancer treatment with modern radiation therapy.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">🩸</div><h3>Thalassemia Unit</h3><p>Dedicated adult and pediatric thalassemia unit providing specialized blood disorder treatment.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+      <div class="service-card"><div class="sc-icon">🧬</div><h3>Diagnostic Lab</h3><p>State-of-the-art pathology and diagnostic laboratories providing accurate results quickly.</p><a href="#appointment" class="sc-link">Learn more →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about-section">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-img-wrap">
+        <div class="about-img-box"><span>🏥</span></div>
+        <div class="about-badge-float"><h4>1985</h4><p>Established</p></div>
+      </div>
+      <div>
+        <div class="section-label">About PIMS</div>
+        <h2 class="section-title">A Legacy of Healing & Excellence</h2>
+        <p style="font-size:.9rem;color:var(--muted);line-height:1.8;margin-bottom:1rem">Pakistan Institute of Medical Sciences (PIMS) is a research-oriented health sciences institute located in Islamabad. For over four decades, it has been a cornerstone of healthcare in Pakistan, serving as a national reference centre for specialized diagnostic and curative services.</p>
+        <p style="font-size:.9rem;color:var(--muted);line-height:1.8">As a teaching hospital affiliated with Shaheed Zulfiqar Ali Bhutto Medical University, PIMS trains the next generation of medical professionals while delivering compassionate care to patients from across the country.</p>
+        <div class="about-list">
+          <div class="about-list-item">Tertiary care hospital with 1,200 beds and modern infrastructure</div>
+          <div class="about-list-item">Affiliated with Shaheed Zulfiqar Ali Bhutto Medical University</div>
+          <div class="about-list-item">National Reference Centre for specialized medical care</div>
+          <div class="about-list-item">24/7 CCTV security, duress alarms and electronic access control</div>
+          <div class="about-list-item">Affordable consultations from PKR 100 to 500</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS -->
+<section id="departments" class="departments">
+  <div class="container">
+    <div class="section-label">Departments</div>
+    <h2 class="section-title">30+ Medical Specialties</h2>
+    <p class="section-sub">Our hospital houses a comprehensive range of medical and surgical departments staffed by experienced specialists.</p>
+    <div class="dept-grid">
+      <div class="dept-card"><div class="dept-icon">❤️</div><div><h4>Cardiology</h4><p>Heart & Vascular</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🧠</div><div><h4>Neurology</h4><p>Brain & Nerves</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🦴</div><div><h4>Orthopedics</h4><p>Bones & Joints</p></div></div>
+      <div class="dept-card"><div class="dept-icon">👁️</div><div><h4>Ophthalmology</h4><p>Eye Care</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🫁</div><div><h4>Pulmonology</h4><p>Lung & Chest</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🧒</div><div><h4>Pediatrics</h4><p>Children's Health</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🩺</div><div><h4>General Surgery</h4><p>Surgical Services</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🔬</div><div><h4>Oncology</h4><p>Cancer Care</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🫀</div><div><h4>Urology</h4><p>Urinary Tract</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🩸</div><div><h4>Hematology</h4><p>Blood Disorders</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🧬</div><div><h4>Pathology</h4><p>Lab Diagnosis</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🔩</div><div><h4>Radiology</h4><p>Imaging & Scans</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🧪</div><div><h4>Endocrinology</h4><p>Hormones & Diabetes</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🍽️</div><div><h4>Gastroenterology</h4><p>Digestive System</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🦷</div><div><h4>Dentistry</h4><p>Oral Health</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🧠</div><div><h4>Psychiatry</h4><p>Mental Health</p></div></div>
+      <div class="dept-card"><div class="dept-icon">👶</div><div><h4>Gynecology</h4><p>Women's Health</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🦠</div><div><h4>Infectious Diseases</h4><p>Infection Control</p></div></div>
+      <div class="dept-card"><div class="dept-icon">💉</div><div><h4>Anesthesiology</h4><p>Pain & Sedation</p></div></div>
+      <div class="dept-card"><div class="dept-icon">🫂</div><div><h4>Physical Therapy</h4><p>Rehabilitation</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="container">
+    <div class="section-label text-center" style="display:block">Our Specialists</div>
+    <h2 class="section-title text-center">Meet Our Expert Team</h2>
+    <p class="section-sub text-center" style="display:block;margin:0 auto 3rem">Our team of highly qualified doctors and specialists are committed to delivering the highest standard of patient care.</p>
+    <div class="doctors-grid">
+      <div class="doctor-card"><div class="doctor-avatar doc-av1">👨‍⚕️</div><div class="doctor-info"><h3>Prof. Dr. Naeem Malik</h3><div class="doctor-spec">Executive Director / Cardiology</div><div class="doctor-detail">MBBS, FRCP — 25+ years experience</div><div class="doctor-avail">Available Mon–Fri</div></div></div>
+      <div class="doctor-card"><div class="doctor-avatar doc-av2">👩‍⚕️</div><div class="doctor-info"><h3>Dr. Ayesha Khan</h3><div class="doctor-spec">Gynecology & Obstetrics</div><div class="doctor-detail">FCPS — 18+ years experience</div><div class="doctor-avail">Available Mon–Sat</div></div></div>
+      <div class="doctor-card"><div class="doctor-avatar doc-av3">👨‍⚕️</div><div class="doctor-info"><h3>Dr. Tariq Mehmood</h3><div class="doctor-spec">Neurology & Stroke Center</div><div class="doctor-detail">FCPS, MRCP — 20+ years experience</div><div class="doctor-avail">Available Tue–Sat</div></div></div>
+      <div class="doctor-card"><div class="doctor-avatar doc-av4">👩‍⚕️</div><div class="doctor-info"><h3>Dr. Sadia Iqbal</h3><div class="doctor-spec">Pediatrics & Child Health</div><div class="doctor-detail">FCPS — 15+ years experience</div><div class="doctor-avail">Available Mon–Thu</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="facilities">
+  <div class="container">
+    <div class="section-label" style="background:rgba(255,255,255,.1);color:#7dd3fc">Facilities</div>
+    <h2 class="section-title">World-Class Facilities</h2>
+    <p class="section-sub">PIMS is equipped with cutting-edge medical technology and infrastructure to provide the best possible care.</p>
+    <div class="fac-grid">
+      <div class="fac-card"><div class="fac-icon">🏨</div><h3>1,200 Bed Capacity</h3><p>Fully equipped inpatient wards with modern amenities for patients and their families.</p></div>
+      <div class="fac-card"><div class="fac-icon">🚁</div><h3>Helipad</h3><p>Dedicated helipad for emergency air transport and rapid patient transfer.</p></div>
+      <div class="fac-card"><div class="fac-icon">🔬</div><h3>Advanced Diagnostics</h3><p>State-of-the-art MRI, CT scan, X-ray and pathology laboratory services.</p></div>
+      <div class="fac-card"><div class="fac-icon">📹</div><h3>24/7 Security</h3><p>CCTV surveillance, electronic access control, and round-the-clock security patrolling.</p></div>
+      <div class="fac-card"><div class="fac-icon">💊</div><h3>In-House Pharmacy</h3><p>On-site pharmacy with a wide range of medications available at subsidized rates.</p></div>
+      <div class="fac-card"><div class="fac-icon">🎓</div><h3>Teaching Hospital</h3><p>Affiliated with SZABMU, training future doctors and paramedics to global standards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section id="appointment" class="appt-section">
+  <div class="container">
+    <div class="appt-inner">
+      <div class="appt-info">
+        <div class="section-label">Book Appointment</div>
+        <h2>Schedule Your Visit Today</h2>
+        <p>Book an appointment with our specialists online. Our team will confirm your appointment and provide you with all necessary information via email.</p>
+        <div class="appt-contact-box">
+          <div class="appt-contact-item"><div class="appt-contact-icon">📞</div><span><strong>Phone:</strong> +92 51 9261170</span></div>
+          <div class="appt-contact-item"><div class="appt-contact-icon">📧</div><span><strong>Email:</strong> mf4809400@gmail.com</span></div>
+          <div class="appt-contact-item"><div class="appt-contact-icon">📍</div><span><strong>Address:</strong> Ibn-e-Sina Road, G-8/3, Islamabad</span></div>
+          <div class="appt-contact-item"><div class="appt-contact-icon">🕐</div><span><strong>OPD Hours:</strong> Mon–Sat, 8:00 AM – 2:00 PM</span></div>
+          <div class="appt-contact-item"><div class="appt-contact-icon">🚨</div><span><strong>Emergency:</strong> Open 24/7 — Call 1122</span></div>
+        </div>
+      </div>
+      <div class="appt-form">
+        <h3>Appointment Request</h3>
+        <p class="form-sub">Fill the form below and we'll contact you within 24 hours.</p>
+        <form id="appointmentForm" action="https://formspree.io/f/xeewevdl" method="POST">
+          <div class="form-row">
+            <div class="form-group"><label>Full Name *</label><input type="text" name="full_name" placeholder="Your full name" required></div>
+            <div class="form-group"><label>Phone Number *</label><input type="tel" name="phone" placeholder="+92 300 0000000" required></div>
+          </div>
+          <div class="form-group"><label>Email Address *</label><input type="email" name="email" placeholder="your@email.com" required></div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Department *</label>
+              <select name="department" required>
+                <option value="">Select Department</option>
+                <option>Cardiology</option>
+                <option>Neurology</option>
+                <option>Orthopedics</option>
+                <option>Pediatrics</option>
+                <option>Gynecology & Obstetrics</option>
+                <option>Oncology</option>
+                <option>Gastroenterology</option>
+                <option>Urology</option>
+                <option>Ophthalmology</option>
+                <option>Pulmonology</option>
+                <option>Endocrinology</option>
+                <option>Hematology</option>
+                <option>Psychiatry</option>
+                <option>Dentistry</option>
+                <option>General Surgery</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Preferred Date</label><input type="date" name="preferred_date"></div>
+          </div>
+          <div class="form-group"><label>Message / Symptoms</label><textarea name="message" placeholder="Please describe your symptoms or reason for visit..."></textarea></div>
+          <input type="hidden" name="_subject" value="New PIMS Appointment Request">
+          <input type="hidden" name="_replyto" value="mf4809400@gmail.com">
+          <button type="submit" class="form-submit">Submit Appointment Request</button>
+          <p class="form-notice">📋 Your information is kept confidential. We'll confirm your appointment via email or phone.</p>
+          <div id="form-success">✅ Thank you! Your appointment request has been submitted. We'll contact you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="news">
+  <div class="container">
+    <div class="section-label text-center" style="display:block">Latest News</div>
+    <h2 class="section-title text-center">Health News & Updates</h2>
+    <p class="section-sub text-center" style="display:block;margin:0 auto">Stay informed with the latest news, health tips, and announcements from PIMS.</p>
+    <div class="news-grid">
+      <div class="news-card"><div class="news-img ni1">🫀</div><div class="news-body"><div class="news-tag">Cardiac</div><h3>PIMS Successfully Performs 500th Bone Marrow Transplant</h3><p>The Bone Marrow Transplant Unit at PIMS achieves a major milestone, helping hundreds of patients with blood disorders.</p><div class="news-date">📅 June 2025</div></div></div>
+      <div class="news-card"><div class="news-img ni2">🌿</div><div class="news-body"><div class="news-tag">Health Tips</div><h3>World Health Day: PIMS Launches Free Screening Camp</h3><p>Free screenings for diabetes, hypertension, and cancer are now available for all residents of Islamabad and Rawalpindi.</p><div class="news-date">📅 May 2025</div></div></div>
+      <div class="news-card"><div class="news-img ni3">📚</div><div class="news-body"><div class="news-tag">Education</div><h3>New Nursing Programs Launched at PIMS College of Nursing</h3><p>PIMS expands its nursing education with new specialized courses in 7 sub-specialties for 2025 admissions.</p><div class="news-date">📅 April 2025</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY BANNER -->
+<div class="emergency-banner">
+  <h2>🚨 Medical Emergency?</h2>
+  <p>Our emergency department is open 24/7, 365 days a year. Do not hesitate — call immediately.</p>
+  <div class="emergency-number">1122</div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <div class="section-label">Contact Us</div>
+        <h2>Get in Touch</h2>
+        <p>We are here to help. Reach out to us for appointments, general inquiries, or feedback. Our team responds within 24 hours.</p>
+        <div class="contact-items">
+          <div class="contact-item"><div class="ci-icon">📍</div><div><div class="ci-label">Address</div><div class="ci-value">Ibn-e-Sina Road, G-8/3, Islamabad, Pakistan</div></div></div>
+          <div class="contact-item"><div class="ci-icon">📞</div><div><div class="ci-label">Phone</div><div class="ci-value">+92 51 9261170</div></div></div>
+          <div class="contact-item"><div class="ci-icon">📧</div><div><div class="ci-label">Email</div><div class="ci-value">mf4809400@gmail.com</div></div></div>
+          <div class="contact-item"><div class="ci-icon">🌐</div><div><div class="ci-label">Website</div><div class="ci-value">pims.gov.pk</div></div></div>
+          <div class="contact-item"><div class="ci-icon">🕐</div><div><div class="ci-label">OPD Timings</div><div class="ci-value">Monday – Saturday: 8:00 AM – 2:00 PM</div></div></div>
+        </div>
+      </div>
+      <div class="map-box">
+        <div class="map-placeholder">
+          <div class="map-icon">🗺️</div>
+          <strong>PIMS Hospital, Islamabad</strong>
+          <p style="margin-top:.5rem">Ibn-e-Sina Road, G-8/3<br>Islamabad, Pakistan</p>
+          <a href="https://maps.google.com/?q=PIMS+Hospital+Islamabad" target="_blank" style="display:inline-block;margin-top:1rem;background:var(--blue);color:#fff;padding:.6rem 1.3rem;border-radius:8px;text-decoration:none;font-size:.83rem;font-weight:600">Open in Google Maps →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.75rem">
+        <div style="width:40px;height:40px;background:linear-gradient(135deg,#1B4F8C,#17A589);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem">🏥</div>
+        <div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:700;color:#7dd3fc">PIMS Health Hub</div>
+          <div style="font-size:.65rem;opacity:.5;font-weight:300">Pakistan Institute of Medical Sciences</div>
+        </div>
+      </div>
+      <p>Committed to providing affordable, world-class healthcare to every citizen of Pakistan since 1985.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Emergency Care</a></li>
+        <li><a href="#services">Cardiac Center</a></li>
+        <li><a href="#services">Oncology</a></li>
+        <li><a href="#services">Mother & Child</a></li>
+        <li><a href="#services">Diagnostics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About PIMS</a></li>
+        <li><a href="#departments">Departments</a></li>
+        <li><a href="#doctors">Our Doctors</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+        <li><a href="#news">Latest News</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:+925192611170">+92 51 9261170</a></li>
+        <li><a href="mailto:mf4809400@gmail.com">mf4809400@gmail.com</a></li>
+        <li><a href="#">G-8/3, Islamabad</a></li>
+        <li><a href="#">Emergency: 1122</a></li>
+        <li><a href="https://pims.gov.pk" target="_blank">pims.gov.pk</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 PIMS Health Hub — Pakistan Institute of Medical Sciences. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',function(e){
+    const target=document.querySelector(this.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// Formspree AJAX submission
+const form=document.getElementById('appointmentForm');
+const success=document.getElementById('form-success');
+if(form){
+  form.addEventListener('submit',async function(e){
+    e.preventDefault();
+    const btn=form.querySelector('.form-submit');
+    btn.textContent='Sending...';btn.disabled=true;
+    try{
+      const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}});
+      if(res.ok){
+        success.style.display='block';
+        form.reset();
+        btn.textContent='Request Sent ✓';
+        setTimeout(()=>{btn.textContent='Submit Appointment Request';btn.disabled=false;},4000);
+      } else {
+        btn.textContent='Submit Appointment Request';btn.disabled=false;
+        alert('Something went wrong. Please try again.');
+      }
+    } catch(err){
+      btn.textContent='Submit Appointment Request';btn.disabled=false;
+    }
+  });
+}
+
+// Scroll reveal
+const cards=document.querySelectorAll('.service-card,.feature-card,.dept-card,.doctor-card,.fac-card,.news-card');
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.opacity='1';e.target.style.transform='translateY(0)';io.unobserve(e.target)}});
+},{threshold:.1});
+cards.forEach(c=>{c.style.opacity='0';c.style.transform='translateY(24px)';c.style.transition='opacity .5s ease, transform .5s ease';io.observe(c)});
+
+// Active nav link on scroll
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  let current='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)current=s.id});
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.remove('active');
+    if(a.getAttribute('href')==='#'+current)a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
